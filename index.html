@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Student Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 30px 15px;
+      color: #222;
+    }
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 25px;
+      background: white;
+      border: 1px solid #ddd;
+    }
+    h1 {
+      text-align: center;
+      color: #24476b;
+      font-size: 28px;
+    }
+    h2 {
+      color: #24476b;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 6px;
+      font-size: 20px;
+    }
+    .photo-area {
+      text-align: center;
+      margin: 20px 0;
+    }
+    #photoBox {
+      width: 130px;
+      height: 150px;
+      border: 1px solid #aaa;
+      background: #eee;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      overflow: hidden;
+    }
+    #photoBox img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info p {
+      font-size: 16px;
+      margin: 12px 0;
+    }
+    .about p {
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Student Portfolio</h1>
+
+    <div class="photo-area">
+      <div id="photoBox">Add Your Photo</div>
+      <input type="file" id="photoInput" accept="image/*">
+    </div>
+
+    <div class="info">
+      <h2>Student Information</h2>
+      <p><b>Name:</b> Faisal Ali Hakami</p>
+      <p><b>University ID:</b> 202603278</p>
+      <p><b>University:</b> Jazan University</p>
+    </div>
+
+    <div class="about">
+      <h2>About Me</h2>
+      <p>
+        My name is Faisal Ali Hakami. I am a university student.
+        I like learning new things and improving my skills.
+      </p>
+
+      <h2>My Goal</h2>
+      <p>
+        My goal is to learn more, develop my abilities, and do well
+        in my studies.
+      </p>
+    </div>
+
+    <footer>My Student Portfolio</footer>
+  </div>
+
+  <script>
+    document.getElementById("photoInput").addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById("photoBox").innerHTML =
+          '<img src="' + e.target.result + '" alt="Student photo">';
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
